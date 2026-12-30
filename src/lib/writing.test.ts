@@ -12,7 +12,9 @@ import {
   calculateReadingTime,
   extractToc,
   filterArticles,
+  formatArticleDate,
   getRelatedArticles,
+  slugifyHeading,
   type ArticleMeta,
 } from "./writing-utils";
 
@@ -241,5 +243,53 @@ Body.
     expect(getRelatedArticles(sample[0]!, sample).map((a) => a.slug)).toEqual([
       "redis-idempotency",
     ]);
+  });
+
+  it("handles YAML Date objects, heading slugification, and date formatting", () => {
+    const yamlDateSource = `---
+title: "YAML Date Test"
+description: "Verifies gray-matter Date instances coerce cleanly to YYYY-MM-DD."
+date: 2026-12-15
+category: "Build Logs"
+tags: ["yaml"]
+published: true
+---
+
+## Hello World! (v2)
+`;
+    const parsed = parseArticleSource(yamlDateSource, "yaml-date", "yaml.mdx");
+    expect(parsed.date).toBe("2026-12-15");
+    expect(formatArticleDate(parsed.date)).toBe("Dec 15, 2026");
+    expect(slugifyHeading("Hello World! (v2)")).toBe("hello-world-v2");
+  });
+
+  it("rejects missing required fields and non-positive readingTime", () => {
+    const missingDesc = `---
+title: "No Desc"
+date: "2026-12-15"
+category: "Open Source"
+published: false
+---
+
+Body.
+`;
+    expect(() => parseArticleSource(missingDesc, "no-desc", "no-desc.mdx")).toThrow(
+      /description/
+    );
+
+    const zeroReading = `---
+title: "Zero Reading"
+description: "Valid description long enough to pass validation."
+date: "2026-12-15"
+category: "Open Source"
+published: false
+readingTime: 0
+---
+
+Body.
+`;
+    expect(() => parseArticleSource(zeroReading, "zero", "zero.mdx")).toThrow(
+      /readingTime/
+    );
   });
 });

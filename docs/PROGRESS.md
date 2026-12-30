@@ -19,4 +19,5 @@
 | 2026-12-31 | 14        | `1327883` | Build /about (ProfilePage JSON-LD, resume safeguard) and /now (editable config, hides empty Reading/Contributing groups)         | Pushed to `origin/build` |
 | 2026-12-31 | 15        | `ccdd976` | Build /contact with mailto, CopyEmailButton (aria-live), GitHub, LinkedIn, availability, and resume safeguard                    | Pushed to `origin/build` |
 | 2026-12-31 | 16        | `cb0f8ab` | Audit all 8 routes (0 failures), verify preview noindex/robots/empty sitemap, add RSS autodiscovery link in root metadata        | Pushed to `origin/build` |
-| 2026-12-31 | 17        | (next)    | Remove /preview/ui (404 verified), add inline-code wrapping, pass 80 Playwright checks, Lighthouse 100/100/100/100 warm runs     | Pass                     |
+| 2026-12-31 | 17        | `ebf881e` | Remove /preview/ui (404 verified), add inline-code wrapping, pass 80 Playwright checks, Lighthouse 100/100/100/100 warm runs     | Pushed to `origin/build` |
+| 2026-12-31 | 18        | (next)    | Expand Vitest coverage, add Playwright E2E suite + article render smoke test, verify full suite from clean install               | Pass                     |
