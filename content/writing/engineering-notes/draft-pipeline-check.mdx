@@ -1,0 +1,17 @@
+---
+title: "Draft pipeline verification fixture"
+description: "Unpublished fixture verifying that draft MDX files are parsed, validated, and excluded from production routes, sitemap, and RSS."
+date: "2026-12-30"
+category: "Engineering Notes"
+tags:
+  - mdx
+  - testing
+published: false
+---
+
+## Why this file exists
+
+This note is intentionally marked `published: false`. It exercises frontmatter
+validation at build time while confirming that drafts never leak into `/writing`,
+`/writing/[slug]`, `/sitemap.xml`, or `/feed.xml`.
+

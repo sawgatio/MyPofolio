@@ -13,4 +13,5 @@
 | 2026-12-31 | 8         | `aa34e03` | Complete homepage: Engineering Focus, Technical Stack, Latest Writing empty state, Currently Exploring, Contact CTA              | Pushed to `origin/build` |
 | 2026-12-31 | 9         | `c29a12f` | Build /work projects index with visuals, status, links, breadcrumbs; omitted filters as unnecessary for 2 visible projects       | Pushed to `origin/build` |
 | 2026-12-31 | 10        | `4970884` | Build /work/last-write case study with repo-grounded code, architecture/sequence SVGs, and transparent verification notes        | Pushed to `origin/build` |
-| 2026-12-31 | 11        | (next)    | Build /work/speclens case study with verified baseline.csv metrics, regression chart, SQL RRF excerpts, and prev/next nav        | Pass                     |
+| 2026-12-31 | 11        | `1a8a413` | Build /work/speclens case study with verified baseline.csv metrics, regression chart, SQL RRF excerpts, and prev/next nav        | Pushed to `origin/build` |
+| 2026-12-31 | 12        | (next)    | Add Zod-validated MDX pipeline, categories, readingTime/TOC helpers, unpublished fixture, and Vitest coverage                    | Pass                     |
