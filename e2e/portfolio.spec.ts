@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { expect, test } from "@playwright/test";
 
 test.describe("navigation", () => {
@@ -119,9 +121,7 @@ test.describe("writing empty state, draft exclusion, and feed", () => {
 });
 
 test.describe("contact links and resume safeguard", () => {
-  test("renders verified contact links and disabled resume safeguard", async ({
-    page,
-  }) => {
+  test("renders verified contact links and resume state", async ({ page, request }) => {
     await page.goto("/contact");
     await expect(page.getByRole("link", { name: /Send email/i })).toHaveAttribute(
       "href",
@@ -135,9 +135,21 @@ test.describe("contact links and resume safeguard", () => {
       "href",
       "https://www.linkedin.com/in/sawgat-chhetri"
     );
-    await expect(
-      page.getByRole("button", { name: /Resume coming soon/i })
-    ).toHaveAttribute("aria-disabled", "true");
+
+    const hasResume = fs.existsSync(path.join(process.cwd(), "public", "resume.pdf"));
+    if (hasResume) {
+      await expect(
+        page.getByRole("link", { name: /Download resume \(PDF\)/i })
+      ).toHaveAttribute("href", "/resume.pdf");
+      const pdfResp = await request.get("/resume.pdf");
+      expect(pdfResp.status()).toBe(200);
+      expect(pdfResp.headers()["content-type"]).toContain("application/pdf");
+    } else {
+      await expect(
+        page.getByRole("button", { name: /Resume coming soon/i })
+      ).toHaveAttribute("aria-disabled", "true");
+    }
+
     await expect(
       page.getByRole("button", { name: /Copy sawgatchettri001@gmail.com/i })
     ).toBeVisible();

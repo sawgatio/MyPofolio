@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
 import { buildBreadcrumbJsonLd } from "@/lib/json-ld";
 import { buildPageMetadata } from "@/lib/metadata";
+import { hasResumeFile } from "@/lib/resume";
 
 export const metadata = buildPageMetadata({
   title: siteConfig.seo.contact.title,
@@ -18,6 +19,8 @@ export const metadata = buildPageMetadata({
 });
 
 export default function ContactPage() {
+  const resumeAvailable = hasResumeFile();
+
   return (
     <>
       <JsonLd
@@ -69,16 +72,22 @@ export default function ContactPage() {
                 Resume
               </h2>
               <ResumeSafeguard showContactLink={false} />
-              <p className="text-fg-muted text-sm">
-                Need a PDF sooner? Email{" "}
-                <a
-                  href={`mailto:${siteConfig.contact.email}?subject=Resume%20request`}
-                  className="editorial-link text-fg"
-                >
-                  {siteConfig.contact.email}
-                </a>{" "}
-                and I&apos;ll send the latest copy.
-              </p>
+              {resumeAvailable ? (
+                <p className="text-fg-muted text-sm">
+                  1-page PDF hosted directly on this site.
+                </p>
+              ) : (
+                <p className="text-fg-muted text-sm">
+                  Need a PDF sooner? Email{" "}
+                  <a
+                    href={`mailto:${siteConfig.contact.email}?subject=Resume%20request`}
+                    className="editorial-link text-fg"
+                  >
+                    {siteConfig.contact.email}
+                  </a>{" "}
+                  and I&apos;ll send the latest copy.
+                </p>
+              )}
             </div>
           </div>
 
