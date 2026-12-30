@@ -152,6 +152,14 @@ body {
   overflow-x: clip;
 }
 
+code {
+  overflow-wrap: anywhere;
+}
+
+pre code {
+  overflow-wrap: normal;
+}
+
 ::selection {
   background-color: var(--accent);
   color: var(--accent-fg);
