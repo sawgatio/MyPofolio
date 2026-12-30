@@ -14,4 +14,5 @@
 | 2026-12-31 | 9         | `c29a12f` | Build /work projects index with visuals, status, links, breadcrumbs; omitted filters as unnecessary for 2 visible projects       | Pushed to `origin/build` |
 | 2026-12-31 | 10        | `4970884` | Build /work/last-write case study with repo-grounded code, architecture/sequence SVGs, and transparent verification notes        | Pushed to `origin/build` |
 | 2026-12-31 | 11        | `1a8a413` | Build /work/speclens case study with verified baseline.csv metrics, regression chart, SQL RRF excerpts, and prev/next nav        | Pushed to `origin/build` |
-| 2026-12-31 | 12        | (next)    | Add Zod-validated MDX pipeline, categories, readingTime/TOC helpers, unpublished fixture, and Vitest coverage                    | Pass                     |
+| 2026-12-31 | 12        | `2159481` | Add Zod-validated MDX pipeline, categories, readingTime/TOC helpers, unpublished fixture, and Vitest coverage                    | Pushed to `origin/build` |
+| 2026-12-31 | 13        | (next)    | Build /writing, /writing/[slug] (Shiki, copy button, TOC, progress, related posts), static /feed.xml, auto-indexing sitemap      | Pass                     |

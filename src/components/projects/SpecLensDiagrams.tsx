@@ -334,4 +334,3 @@ export function SpecLensRegressionChart() {
     </figure>
   );
 }
-

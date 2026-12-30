@@ -147,4 +147,3 @@ export function getRelatedArticles(
     .slice(0, limit)
     .map((entry) => entry.item);
 }
-

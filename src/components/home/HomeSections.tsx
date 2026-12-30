@@ -1,10 +1,13 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
+import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { currentlyExploring, engineeringFocus, technicalStack } from "@/config/home";
 import { siteConfig } from "@/config/site";
+import { getPublishedArticles } from "@/lib/writing";
+import { formatArticleDate } from "@/lib/writing-utils";
 
 export function EngineeringFocusSection() {
   return (
@@ -81,6 +84,8 @@ export function TechnicalStackSection() {
 }
 
 export function LatestWritingSection() {
+  const published = getPublishedArticles().slice(0, 3);
+
   return (
     <section className="border-border border-b">
       <Container className="py-16 sm:py-24">
@@ -97,23 +102,57 @@ export function LatestWritingSection() {
           }
         />
 
-        <div className="border-border bg-bg-subtle/60 mt-8 rounded-md border border-dashed px-6 py-10 sm:px-8 sm:py-12">
-          <p className="text-accent font-mono text-xs tracking-wider uppercase">
-            First notes in draft
-          </p>
-          <p className="font-display text-fg mt-2 text-2xl sm:text-3xl">
-            No published notes yet.
-          </p>
-          <p className="text-fg-secondary mt-3 max-w-[60ch] text-sm leading-relaxed sm:text-base">
-            Rather than shipping filler articles, I publish only notes backed by real
-            experiments and measurements. While drafts are being prepared, the full
-            technical breakdowns live in the{" "}
-            <Link href="/work" className="editorial-link text-fg">
-              case studies
-            </Link>
-            .
-          </p>
-        </div>
+        {published.length === 0 ? (
+          <div className="border-border bg-bg-subtle/60 mt-8 rounded-md border border-dashed px-6 py-10 sm:px-8 sm:py-12">
+            <p className="text-accent font-mono text-xs tracking-wider uppercase">
+              First notes in draft
+            </p>
+            <p className="font-display text-fg mt-2 text-2xl sm:text-3xl">
+              No published notes yet.
+            </p>
+            <p className="text-fg-secondary mt-3 max-w-[60ch] text-sm leading-relaxed sm:text-base">
+              Rather than shipping filler articles, I publish only notes backed by real
+              experiments and measurements. While drafts are being prepared, the full
+              technical breakdowns live in the{" "}
+              <Link href="/work" className="editorial-link text-fg">
+                case studies
+              </Link>
+              .
+            </p>
+          </div>
+        ) : (
+          <ul className="divide-border mt-4 divide-y">
+            {published.map((article) => (
+              <li key={article.slug} className="py-6">
+                <Link
+                  href={`/writing/${article.slug}`}
+                  className="group grid grid-cols-1 gap-3 sm:grid-cols-[140px_1fr] sm:items-baseline sm:gap-8"
+                >
+                  <time
+                    dateTime={article.date}
+                    className="text-fg-muted font-mono text-xs tabular-nums"
+                  >
+                    {formatArticleDate(article.date)}
+                  </time>
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="outline">{article.category}</Badge>
+                      <span className="text-fg-muted font-mono text-[11px]">
+                        {article.readingTime} min read
+                      </span>
+                    </div>
+                    <h3 className="font-display text-fg group-hover:text-accent text-2xl transition-colors sm:text-3xl">
+                      {article.title}
+                    </h3>
+                    <p className="text-fg-secondary max-w-[60ch] text-sm leading-relaxed">
+                      {article.description}
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </Container>
     </section>
   );
