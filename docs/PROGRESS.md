@@ -5,4 +5,5 @@
 | 2026-12-31 | 0         | `9750819` | Audit workspace, toolchain, git state, and repo access; save `docs/BRIEF.md` and initialize `docs/PROGRESS.md` on `build` branch | Pushed to `origin/build` |
 | 2026-12-31 | 1         | `f750a81` | Scaffold Next.js 16.5.3 with strict TypeScript 5.9.3, Tailwind v4, ESLint 9, Prettier, Vitest 5, pnpm                            | Pushed to `origin/build` |
 | 2026-12-31 | 2         | `40f706c` | Add semantic design tokens, light/dark schemes, Instrument Serif / Inter / JetBrains Mono via next/font, verify WCAG AA contrast | Pushed to `origin/build` |
-| 2026-12-31 | 3         | (next)    | Build Button, Badge, Container, SectionHeading primitives and dev-only /preview/ui page (404 in prod)                            | Pass                     |
+| 2026-12-31 | 3         | `cc579c9` | Build Button, Badge, Container, SectionHeading primitives and dev-only /preview/ui page (404 in prod)                            | Pushed to `origin/build` |
+| 2026-12-31 | 4         | (next)    | Build SkipLink, SiteHeader with accessible mobile menu, SiteFooter, navigation config, 404, and noindex stub routes              | Pass                     |
