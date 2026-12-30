@@ -3,6 +3,8 @@ import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { siteConfig } from "@/config/site";
+import { getSiteUrl, isPreviewDeployment } from "@/lib/site-url";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -26,9 +28,20 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sawgat Chhetri | Backend & Applied AI Developer",
-  description:
-    "Backend and applied AI developer in India building reliable systems. Open to internships and entry-level engineering roles.",
+  metadataBase: new URL(getSiteUrl()),
+  title: siteConfig.seo.home.title,
+  description: siteConfig.seo.home.description,
+  robots: isPreviewDeployment()
+    ? { index: false, follow: false }
+    : { index: true, follow: true },
+  openGraph: {
+    siteName: siteConfig.name,
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({

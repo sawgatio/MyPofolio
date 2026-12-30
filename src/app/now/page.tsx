@@ -20,4 +20,3 @@ export default function NowPage() {
     </Container>
   );
 }
-
