@@ -4,4 +4,3 @@ import path from "node:path";
 export function hasResumeFile(): boolean {
   return fs.existsSync(path.join(process.cwd(), "public", "resume.pdf"));
 }
-

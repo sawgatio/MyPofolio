@@ -71,4 +71,3 @@ export const nowGroups: NowGroup[] = [
     entries: [],
   },
 ];
-
