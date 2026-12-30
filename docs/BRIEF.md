@@ -113,3 +113,4 @@ Technical requirements:
 6. Report: what changed, files, checks and results, commit hash, push status, open issues, next milestone. Then stop.
 
 This gives standing permission to push to `build`. Never push to `main` before Milestone 19, never force-push, never commit secrets or `.env` files. If a check or push fails and you cannot fix it, report the exact error and stop.
+
