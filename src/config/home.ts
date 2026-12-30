@@ -89,4 +89,3 @@ export const currentlyExploring: string[] = [
   "Production-oriented software",
   "Open source",
 ];
-
