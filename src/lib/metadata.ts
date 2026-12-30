@@ -36,6 +36,14 @@ export function buildPageMetadata({
     description,
     alternates: {
       canonical,
+      types: {
+        "application/rss+xml": [
+          {
+            url: absoluteUrl("/feed.xml"),
+            title: `${siteConfig.name} — Engineering Notes (RSS)`,
+          },
+        ],
+      },
     },
     robots: shouldNoindex
       ? { index: false, follow: false }

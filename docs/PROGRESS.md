@@ -17,4 +17,5 @@
 | 2026-12-31 | 12        | `2159481` | Add Zod-validated MDX pipeline, categories, readingTime/TOC helpers, unpublished fixture, and Vitest coverage                    | Pushed to `origin/build` |
 | 2026-12-31 | 13        | `d7bee7e` | Build /writing, /writing/[slug] (Shiki, copy button, TOC, progress, related posts), static /feed.xml, auto-indexing sitemap      | Pushed to `origin/build` |
 | 2026-12-31 | 14        | `1327883` | Build /about (ProfilePage JSON-LD, resume safeguard) and /now (editable config, hides empty Reading/Contributing groups)         | Pushed to `origin/build` |
-| 2026-12-31 | 15        | (next)    | Build /contact with mailto, CopyEmailButton (aria-live), GitHub, LinkedIn, availability, and resume safeguard                    | Pass                     |
+| 2026-12-31 | 15        | `ccdd976` | Build /contact with mailto, CopyEmailButton (aria-live), GitHub, LinkedIn, availability, and resume safeguard                    | Pushed to `origin/build` |
+| 2026-12-31 | 16        | (next)    | Audit all 8 routes (0 failures), verify preview noindex/robots/empty sitemap, add RSS autodiscovery link in root metadata        | Pass                     |

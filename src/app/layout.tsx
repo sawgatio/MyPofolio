@@ -42,6 +42,16 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  alternates: {
+    types: {
+      "application/rss+xml": [
+        {
+          url: "/feed.xml",
+          title: `${siteConfig.name} — Engineering Notes (RSS)`,
+        },
+      ],
+    },
+  },
 };
 
 export default function RootLayout({
