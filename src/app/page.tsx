@@ -1,10 +1,23 @@
+import { HomeHero } from "@/components/home/HomeHero";
+import { HomeIntroduction } from "@/components/home/HomeIntroduction";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { siteConfig } from "@/config/site";
+import { buildPersonJsonLd, buildWebSiteJsonLd } from "@/lib/json-ld";
+import { buildPageMetadata } from "@/lib/metadata";
+
+export const metadata = buildPageMetadata({
+  title: siteConfig.seo.home.title,
+  description: siteConfig.seo.home.description,
+  path: "/",
+  type: "website",
+});
+
 export default function HomePage() {
   return (
-    <main className="mx-auto max-w-2xl px-6 py-24">
-      <h1 className="text-2xl font-medium tracking-tight">Sawgat Chhetri</h1>
-      <p className="mt-3 text-neutral-600">
-        Backend &amp; Applied AI Developer. Portfolio scaffold in progress.
-      </p>
-    </main>
+    <>
+      <JsonLd data={[buildPersonJsonLd(), buildWebSiteJsonLd()]} />
+      <HomeHero />
+      <HomeIntroduction />
+    </>
   );
 }
