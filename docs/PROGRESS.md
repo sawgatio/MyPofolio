@@ -8,4 +8,5 @@
 | 2026-12-31 | 3         | `cc579c9` | Build Button, Badge, Container, SectionHeading primitives and dev-only /preview/ui page (404 in prod)                            | Pushed to `origin/build` |
 | 2026-12-31 | 4         | `3eeff8a` | Build SkipLink, SiteHeader with accessible mobile menu, SiteFooter, navigation config, 404, and noindex stub routes              | Pushed to `origin/build` |
 | 2026-12-31 | 5         | `25a6c4b` | Add site-url.ts with Vitest tests, site config, metadata/JSON-LD helpers, static robots/sitemap/OG image/icon                    | Pushed to `origin/build` |
-| 2026-12-31 | 6         | (next)    | Build HomeHero with exact brief copy/availability and HomeIntroduction on invariants, concurrency, and retrieval evaluation      | Pass                     |
+| 2026-12-31 | 6         | `dff8e52` | Build HomeHero with exact brief copy/availability and HomeIntroduction on invariants, concurrency, and retrieval evaluation      | Pushed to `origin/build` |
+| 2026-12-31 | 7         | (next)    | Add projects config, accessible SVG diagrams for Last-Write and SpecLens, and Selected Work showcase on homepage                 | Pass                     |

@@ -1,5 +1,6 @@
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeIntroduction } from "@/components/home/HomeIntroduction";
+import { SelectedWork } from "@/components/home/SelectedWork";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { siteConfig } from "@/config/site";
 import { buildPersonJsonLd, buildWebSiteJsonLd } from "@/lib/json-ld";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <JsonLd data={[buildPersonJsonLd(), buildWebSiteJsonLd()]} />
       <HomeHero />
       <HomeIntroduction />
+      <SelectedWork />
     </>
   );
 }
