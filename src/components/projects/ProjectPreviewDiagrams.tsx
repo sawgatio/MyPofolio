@@ -613,4 +613,3 @@ export function SpecLensPreviewDiagram() {
     </figure>
   );
 }
-

@@ -1,5 +1,12 @@
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeIntroduction } from "@/components/home/HomeIntroduction";
+import {
+  ContactCtaSection,
+  CurrentlyExploringSection,
+  EngineeringFocusSection,
+  LatestWritingSection,
+  TechnicalStackSection,
+} from "@/components/home/HomeSections";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { siteConfig } from "@/config/site";
@@ -20,6 +27,11 @@ export default function HomePage() {
       <HomeHero />
       <HomeIntroduction />
       <SelectedWork />
+      <EngineeringFocusSection />
+      <TechnicalStackSection />
+      <LatestWritingSection />
+      <CurrentlyExploringSection />
+      <ContactCtaSection />
     </>
   );
 }
