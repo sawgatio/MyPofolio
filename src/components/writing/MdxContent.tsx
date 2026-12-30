@@ -44,4 +44,3 @@ export function MdxContent({ source }: { source: string }) {
     </div>
   );
 }
-

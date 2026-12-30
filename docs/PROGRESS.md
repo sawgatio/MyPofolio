@@ -15,4 +15,5 @@
 | 2026-12-31 | 10        | `4970884` | Build /work/last-write case study with repo-grounded code, architecture/sequence SVGs, and transparent verification notes        | Pushed to `origin/build` |
 | 2026-12-31 | 11        | `1a8a413` | Build /work/speclens case study with verified baseline.csv metrics, regression chart, SQL RRF excerpts, and prev/next nav        | Pushed to `origin/build` |
 | 2026-12-31 | 12        | `2159481` | Add Zod-validated MDX pipeline, categories, readingTime/TOC helpers, unpublished fixture, and Vitest coverage                    | Pushed to `origin/build` |
-| 2026-12-31 | 13        | (next)    | Build /writing, /writing/[slug] (Shiki, copy button, TOC, progress, related posts), static /feed.xml, auto-indexing sitemap      | Pass                     |
+| 2026-12-31 | 13        | `d7bee7e` | Build /writing, /writing/[slug] (Shiki, copy button, TOC, progress, related posts), static /feed.xml, auto-indexing sitemap      | Pushed to `origin/build` |
+| 2026-12-31 | 14        | (next)    | Build /about (ProfilePage JSON-LD, resume safeguard) and /now (editable config, hides empty Reading/Contributing groups)         | Pass                     |
